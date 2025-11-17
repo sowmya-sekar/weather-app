@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.png">
+</head>
+<body>
+   <h1 class="heading">Weather Forecasting....</h1>
+   <br>
+    <div class="content">
+        <div class="search">
+            <input class="searchbox" type="search" placeholder="Enter city name">
+            <button><img src="search.png"></button>
+        </div>
+        <div class="error">
+            <img src="error.png">
+            <p>Invalid city name</p>
+        </div>
+        <div class="weather">
+            <img src="rain.png" class="weathericon">
+            <h1 class="temp">22&deg;C</h1>
+            <h2 class="cityname">New york</h2>
+            <div class="details">
+                <div class="col">
+                    <img src="humidity.png" style="width:40px">
+                    <div>
+                        <p class="humidity">50%</p>
+                        <p>Humidity</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <img src="wind.png" style="width:40px">
+                    <div>
+                        <p class="wind">15kmph</p>
+                        <p>wind speed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    <script>
+        const apikey="18d47858f9b2747041b2b55aafde79f4";
+        const apiurl="https://api.openweathermap.org/data/2.5/weather?&units=metric&q=";
+        const searchbox=document.querySelector(".searchbox");
+        const searchbtn=document.querySelector(".search button");
+        const weathericon=document.querySelector(".weathericon");
+       
+        async function checkWeather(city){
+            const response = await fetch(apiurl + city+ '&appid=' + apikey);
+            if(response.status==404)
+        {
+            document.querySelector(".error").style.display="block";
+             document.querySelector(".weather").style.display="none";
+        }
+        else
+        {
+            var data=await response.json();
+            document.querySelector(".cityname").innerHTML=data.name;
+            document.querySelector(".temp").innerHTML=Math.round(data.main.temp) +"&#xB0 C";
+            document.querySelector(".humidity").innerHTML=data.main.humidity +"%";
+            document.querySelector(".wind").innerHTML=data.wind.speed +" km/h";
+             console.log(data);
+            if(data.weather[0].main=="Clouds"){
+                weathericon.src="clouds.png";
+                document.querySelector(".content").style.background="linear-gradient(45deg,white,grey)";
+              
+            }
+            else if(data.weather[0].main=="Clear"){
+                weathericon.src="clear.png";
+                document.querySelector(".content").style.background="linear-gradient(0deg,orange,yellow,white 80%)";
+
+            }
+            else if(data.weather[0].main=="Rain"){
+                weathericon.src="drizzle.png";
+                document.querySelector(".content").style.background="linear-gradient(135deg,white,#000B58,black)";
+
+            }
+            else if(data.weather[0].main=="Drizzle"){
+                weathericon.src="rain.png";
+                document.querySelector(".content").style.background="linear-gradient(90deg,white,#A8F1FF,grey)";
+
+            }
+            else if(data.weather[0].main=="Mist"){
+                weathericon.src="mist.png";
+                document.querySelector(".content").style.background="linear-gradient(125deg,#FAF8F1,#A7AAE1,#86B0BD)";
+
+            }
+            document.querySelector(".weather").style.display="block"; 
+            document.querySelector(".error").style.display="none"; 
+
+        }
+            
+        }
+        
+        searchbtn.addEventListener("click",()=>{
+            checkWeather(searchbox.value);
+        })
+        
+    </script>
+</body>
+</html>
+<!--  -->
